@@ -28,4 +28,4 @@ Esempio con **Red Dead Redemption 2**:
 1. Apri il terminale nella cartella in cui vuoi salvare il progetto.
 2. Clona il repository in locale:
    ```bash
-   git clone [https://github.com/FrancescoManganelli/GameGuesser.git](https://github.com/FrancescoManganelli/GameGuesser.git)
+   git clone https://github.com/FrancescoManganelli/GameGuesser.git
