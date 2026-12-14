@@ -1,6 +1,8 @@
 package com.example.gameguesser.data.local
 
+// importo il contesto per salvare i dati condivisi
 import android.content.Context
+
 // salva i dati globali del gioco, in questo caso le vittorie
 class StatsManager(context: Context) {
     private val prefs = context.getSharedPreferences("gameguesser_stats", Context.MODE_PRIVATE)

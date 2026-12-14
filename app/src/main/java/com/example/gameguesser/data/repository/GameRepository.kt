@@ -6,9 +6,8 @@ import com.example.gameguesser.data.remote.RetrofitInstance
 import com.example.gameguesser.domain.model.FullGame
 import com.example.gameguesser.domain.model.GameSummary
 
-class GameRepository(
-    private val api: RawgApiService = RetrofitInstance.api
-) {
+// Comunica con l'API tramite le chiamate definite nel Service e traduce i DTO in modelli del dominio
+class GameRepository(private val api: RawgApiService = RetrofitInstance.api) {
     //Tag che identificano le modalità di gioco
     private val modeKeywords = setOf(
         "singleplayer", "multiplayer", "co-op", "online co-op",
@@ -42,14 +41,10 @@ class GameRepository(
         val tags = tags?.filter { it.language == "eng" }?.map { it.name } ?: emptyList()
 
         //Estrae le modalità di gioco
-        val gameModes = tags
-            .filter { it.lowercase() in modeKeywords }
-            .take(3)
+        val gameModes = tags.filter{ it.lowercase() in modeKeywords }
 
         //Estrae i temi del gioco scelto
-        val themes = tags
-            .filter { it.lowercase() in themeKeywords }
-            .take(4)
+        val themes = tags.filter { it.lowercase() in themeKeywords }
 
         return FullGame(
             id = id,
@@ -70,8 +65,7 @@ class GameRepository(
     suspend fun getRandomGameWithImage(): Result<GameSummary> = runCatching {
         val randomPage = (1..6).random()
         val response = api.getPopularGames(metacritic = "50,100", pageSize = 30, page = randomPage)
-        response.results
-            .filter { !it.background_image.isNullOrBlank() }
+        response.results.filter { !it.background_image.isNullOrBlank() }
             .randomOrNull()
             ?.toSummary()
             ?: throw IllegalStateException("Nessuna immagine trovata")
