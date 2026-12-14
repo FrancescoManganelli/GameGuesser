@@ -1,42 +1,31 @@
 # GameGuesser
 
-Applicazione Android sviluppata in **Kotlin** per il corso di **Programmazione di Dispositivi Mobili** (`A001959`) — Università degli Studi di Napoli "Parthenope" (Prof. Raffaele Montella).
+Indovina il videogioco. Sfida la tua memoria.
 
-> **Descrizione breve:** `[Inserisci qui in 1-2 frasi cosa fa GameGuesser, che tipo di gioco è, cosa deve indovinare l'utente e qual è l'idea/novità del progetto.]`
+**GameGuesser** è un'app semplice e divertente che mette alla prova la conoscenza dei videogiochi attraverso quattro modalità di gioco.
 
----
+## Le 4 modalità di gioco
 
-## Funzionalità principali
+1. **Classica:** scegli un gioco e l'app mostra **piattaforme, temi, generi, modalità e anno** confrontandoli con il gioco da indovinare. I colori indicano cosa ha in comune:
+   * **Verde:** tutto coincide
+   * **Giallo:** coincide solo in parte
+   * **Rosso:** non coincide niente
+2. **Immagine sfocata:** riconosci il videogioco partendo da un'immagine sfocata, tentativo dopo tentativo.
+3. **Higher or Lower: anno:** indovina il confronto sulla data di uscita tra videogiochi (quale gioco è uscito prima o dopo / più in alto o più in basso).
+4. **Higher or Lower: Metacritic:** indovina il confronto sul punteggio Metacritic tra videogiochi (quale gioco ha il voto più alto o più basso).
 
-* `[Funzionalità 1, es. modalità di gioco / indovinelli / livelli di difficoltà]`
-* `[Funzionalità 2, es. gestione punteggi, cronologia o statistiche]`
-* `[Funzionalità 3, es. integrazione con web service / API esterne / sensori]`
+## Esempio nella modalità Classica
 
----
+Esempio con **Red Dead Redemption 2**:
+* **Piattaforme:** PC, PS4, Xbox One
+* **Generi:** Shooter, RPG
+* **Temi:** Western
+* **Modalità:** Single, Multiplayer
+* **Anno:** 2018
 
-## Architettura e tecnologie
+## Come copiare il repository
 
-* **Linguaggio:** Kotlin
-* **Ambiente di sviluppo:** Android Studio
-* **UI e architettura:** `[Es. ViewModel, StateFlow/LiveData, Jetpack Compose / XML Views, Navigation, ecc.]`
-* **Persistenza e rete:** `[Es. Room, SharedPreferences, Retrofit/Ktor, ecc. — oppure "Locale / Nessun backend esterno"]`
-* **API / Servizi esterni:** `[Specifica qui eventuali API usate, incluse eventuali API IA se integrate nell'app]`[cite: 7]
-
----
-
-## Requisiti e configurazione (API Key / Segreti)
-
-Per mantenere il repository pubblico sicuro, **le chiavi API e le credenziali reali non sono incluse nel repository**[cite: 7].
-
-1. Controlla la presenza del file di esempio `[es. local.properties.example oppure config.example.json]`.
-2. Crea il file di configurazione effettivo `[es. local.properties oppure il percorso del file di configurazione]` copiando il modello e inserendo la chiave richiesta (es. `API_KEY=INSERISCI_QUI_LA_CHIAVE`).
-3. Verifica che il file con la chiave reale resti escluso dal controllo versione tramite `.gitignore`.
-
----
-
-## Come compilare ed eseguire il progetto
-
-1. Clona il repository:
+1. Apri il terminale nella cartella in cui vuoi salvare il progetto.
+2. Clona il repository in locale:
    ```bash
    git clone [https://github.com/FrancescoManganelli/GameGuesser.git](https://github.com/FrancescoManganelli/GameGuesser.git)
-   cd GameGuesser
