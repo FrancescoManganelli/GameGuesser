@@ -30,9 +30,7 @@ import com.example.gameguesser.ui.components.OutlinedWhiteText
 
 //funzione che crea la schermata con le informazioni del gioco
 @Composable
-fun ClassicModeScreen(
-    viewModel: ClassicViewModel = viewModel()
-) {
+fun ClassicModeScreen(viewModel: ClassicViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -101,7 +99,7 @@ fun ClassicModeScreen(
                 GameStatus.PLAYING, GameStatus.WON, GameStatus.LOST -> {
                     val target = state.secretGame ?: return@Column
 
-                    //funzione che dad un indizio nel caso di 4 errori
+                    //funzione che da un indizio nel caso di 4 errori
                     if (state.status == GameStatus.PLAYING && state.wrongAttempts >= 4 && state.livesLeft > 1) {
                         OutlinedButton(
                             onClick = { viewModel.unlockRandomHint() },

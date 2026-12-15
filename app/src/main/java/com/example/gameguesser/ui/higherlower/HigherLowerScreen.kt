@@ -26,11 +26,10 @@ import com.example.gameguesser.domain.model.GameSummary
 import com.example.gameguesser.ui.blur.GameStatus
 import androidx.compose.ui.res.painterResource
 import com.example.gameguesser.R
+import com.example.gameguesser.ui.components.OutlinedWhiteText
+
 @Composable
-fun HigherLowerScreen(
-    mode: GameMode,
-    viewModel: HigherLowerViewModel = viewModel()
-) {
+fun HigherLowerScreen(mode: GameMode, viewModel: HigherLowerViewModel = viewModel()) {
     val state by viewModel.uiState.collectAsState()
 
     LaunchedEffect(mode) {
@@ -61,11 +60,10 @@ fun HigherLowerScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
+                OutlinedWhiteText(
                     text = " Streak: ${state.currentStreak}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
-                    color = Color.White
                 )
                 Text(
                     text = " Record: ${state.bestStreak}",
@@ -191,13 +189,7 @@ fun HigherLowerScreen(
 }
 
 @Composable
-private fun GameComparisonCard(
-    game: GameSummary,
-    metricLabel: String,
-    displayValue: String,
-    accentColor: Color,
-    modifier: Modifier = Modifier
-) {
+private fun GameComparisonCard(game: GameSummary, metricLabel: String, displayValue: String, accentColor: Color, modifier: Modifier = Modifier){
     Surface(
         shape = RoundedCornerShape(18.dp),
         border = BorderStroke(2.dp, accentColor),

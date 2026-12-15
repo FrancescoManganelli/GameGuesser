@@ -26,12 +26,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import com.example.gameguesser.R
 @Composable
-fun BlurModeScreen(
-    viewModel: BlurViewModel = viewModel()
-) {
+fun BlurModeScreen(viewModel: BlurViewModel = viewModel()) {
     //si imposta lo stato delle vittorie e come sfocare l'immagine
     val state by viewModel.uiState.collectAsState()
     val animatedBlur by animateFloatAsState(targetValue = state.blurRadiusDp, label = "blurAnim")
+
     //immagine di sfondo
     Image(
         painter = painterResource(id = R.drawable.sfondoclassica),
@@ -41,8 +40,7 @@ fun BlurModeScreen(
     )
 
     //viene ricoperto lo schermo in verticale
-    Column(
-        modifier = Modifier
+    Column(modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
             .padding(16.dp),

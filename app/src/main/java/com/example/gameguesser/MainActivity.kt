@@ -45,7 +45,6 @@ class MainActivity : ComponentActivity() {
                         GameMode.HIGHER_LOWER_YEAR,
                         GameMode.HIGHER_LOWER_META -> {
                             HigherLowerScreen(mode = selectedMode!!)
-                            // Prossimo step: HigherLowerScreen(mode = selectedMode!!)
                         }
                     }
                 }
